@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Lu}{L\"uroth}
+\begin{document}
+\begin{center}
+{\Large\bfseries Connected components and rational decompositions\\[3pt] in a sum of two bounded-digit \Lu\ sets\par}
+\medskip
+Research draft for verification \quad 16 December 2026
+\end{center}
+\begin{abstract}
+We determine the connected component containing $2$ in
+$L_{\le3}+L_{\le4}$. Its left endpoint is $7405/10344$.
+A finite cover gives an interval inside a weighted sum. A return map of
+ratio $1/432$ extends this interval down to its fixed point and produces
+infinitely many excluded intervals on the other side. Both left endpoints
+have unique representations by the corresponding bounded-digit sets.
+We construct rational summands for every rational target in these components.
+The shortest total digit description has logarithmic length for dyadic
+denominators. For infinitely many denominators $q=5^n$, at least one
+period has length at least $(2/5)\sqrt q$ in every such decomposition.
+\end{abstract}
+\section{The endpoint problem}
+Let $A=L_{\le3}$ and $B=L_{\le4}$ in the notation of Gravgaard and Lee
+\cite{GL}. They showed that $A+B$ is disconnected and asked in
+Conjecture 2.2 whether it covers every residue modulo one.
+The public proof \cite{D} settles that question by showing that
+$[2879/3520,2]\subset A+B$ via a finite system of interval covers.
+We use the same covering principle and ask how far the interval extends.
+\begin{theorem}
+Write $S_r=A+rB$ for $r>0$. The components containing the respective maxima
+of $S_1$ and $S_{3/2}$ are
+\[
+ [T,2],\qquad [U,5/2],\qquad
+ T=\frac{7405}{10344},\quad U=\frac{548}{431}.
+\]
+\end{theorem}
+The inverse branches are $f_d(t)=1/d+t/q_d$ with $q_d=d(d-1)$.
+The allowed digits are $2,3$ for $A$ and $2,3,4$ for $B$.
+Their infinite strings give compact attractors by uniform contraction.
+All tails lie in $(0,1]$, so each digit lies on the prescribed branch
+$1/d<f_d(t)\le 1/(d-1)$. The extrema are the fixed points for the
+extreme digits. Hence the convex hull of $S_r$ is
+\[
+ C_r=[2/5+3r/11,1+r].
+\]
+Expanding either summand gives the following two families of pieces:
+\[
+ A_d(r)=1/d+S_{q_dr}/q_d,\qquad B_d(r)=r/d+S_{r/q_d}.
+\]
+Each family separately has union $S_r$ over its allowed digits.
+\begin{lemma}
+Suppose finitely many compact intervals $I_i$ have positive labels $r_i$.
+Cover each $I_i$ by pieces of the displayed form at $r_i$, replacing
+each $S_t$ by some $I_j$ with $r_j=t$. Then $I_i\subseteq S_{r_i}$ for all $i$.
+\end{lemma}
+\begin{proof}
+Let $D$ be the largest of $\max_{x\in I_i}\mathrm{dist}(x,S_{r_i})/(1+r_i)$.
+For any covered point its normalized distance is bounded by $D$ times
+$(1/q_d+r_i)/(1+r_i)$ or $(1+r_i/q_d)/(1+r_i)$, respectively,
+by comparing to the image of a nearest point in $S_{r_j}$.
+The maximum of these finitely many factors is strictly below one.
+Thus $D=0$, and compactness gives the claim.
+\end{proof}
+\newpage
+\section{A finite cover}
+In row $i$ set $I_i=[a_i,b_i]/168$. The entry $A_d(j)$ means use
+$1/d+I_j/q_d$ and $B_d(j)$ means use $r_i/d+I_j$.
+In each row the indicated images cover $I_i$ from left to right.
+To check this in integer coordinates, start at $a_i$ and for each entry
+check that the current point lies in the indicated interval
+\[
+ [168/d+a_j/q_d,168/d+b_j/q_d]\quad\text{or}\quad
+ [168r_i/d+a_j,168r_i/d+b_j].
+\]
+Advance to its right endpoint. The final point is at least $b_i$.
+The label checks are $r_j=q_dr_i$ and $r_j=r_i/q_d$, respectively.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r r r r l}
+\hline
+$i$&$r_i$&$a_i$&$b_i$&Covering images\\ \hline
+1&$1/8$&83&105&$A_3(10)$\\
+2&$1/6$&77&112&$A_3(11)$\\
+3&$3/16$&104&107&$A_3(13)$\\
+4&$1/4$&92&126&$A_3(17)$\\
+5&$1/3$&83&224&$A_3(18),\ A_2(9)$\\
+6&$3/8$&163&231&$A_2(10)$\\
+7&$1/2$&100&126&$A_3(21)$\\
+8&$1/2$&134&252&$B_2(4),\ A_2(11)$\\
+9&$2/3$&98&280&$A_3(23),\ B_2(5)$\\
+10&$3/4$&157&294&$A_2(15),\ A_3(25),\ A_2(16),\ A_3(26),\ A_2(17)$\\
+11&$1$&121&336&$A_3(28),\ A_2(18)$\\
+12&$9/8$&167&170&$B_3(3)$\\
+13&$9/8$&286&310&$A_2(20)$\\
+14&$4/3$&210&392&$B_2(9)$\\
+15&$3/2$&146&168&$B_4(1)$\\
+16&$3/2$&176&210&$B_3(4)$\\
+17&$3/2$&214&420&$A_2(21),\ B_2(10)$\\
+18&$2$&161&504&$B_4(2),\ B_3(5),\ B_2(11)$\\
+19&$9/4$&260&359&$A_2(24),\ B_2(12)$\\
+20&$9/4$&403&452&$A_2(25)$\\
+21&$3$&260&420&$A_2(27),\ B_3(7),\ A_2(28)$\\
+22&$3$&466&672&$B_2(17)$\\
+23&$4$&251&840&$B_4(5),\ B_3(9),\ B_2(18)$\\
+24&$9/2$&352&546&$B_4(6),\ B_3(10)$\\
+25&$9/2$&638&737&$B_2(19)$\\
+26&$9/2$&781&830&$B_2(20)$\\
+27&$6$&352&378&$B_4(7)$\\
+28&$6$&386&672&$B_4(8),\ B_3(11)$\\
+\hline
+\end{tabular}
+\end{center}
+For instance, row 17 uses row 21 to cover $[214,294]$ and row 10
+to cover $[283,420]$ in these coordinates. By the lemma, rows 11 and 17 give
+\[
+ [121/168,2]\subset S_1,\qquad [107/84,5/2]\subset S_{3/2}.
+\]
+The table is a certificate independent of how it was found.
+One search method starts with $C_r$ on a finite list of ratios,
+forms the union of all available branch images, and rounds each merged
+interval inward to the grid of mesh $1/168$. Iterating until stabilization
+and retaining just the dependencies of the two desired rows gives a small cover.
+\newpage
+\section{An isolated return and sharpness}
+Write $S=S_{3/2}$ and define
+\[
+ P(x)=49/72+x/36,\qquad H(x)=137/108+x/432.
+\]
+The branch words, listed from outermost to innermost,
+\[
+ A_3 B_4 A_3 B_2,\qquad B_3 A_2 A_3 B_4 A_3 B_3 A_3
+\]
+give $P(S)\subset S_1$ and $H(S)\subset S$, respectively.
+We have $H(U)=U$ and $P(U)=T$. Since
+\[
+ U<107/84 < H(5/2)=367/288,
+\]
+the intervals $H^n([107/84,5/2])$ overlap successively and approach
+$U$. Closedness gives $[U,5/2]\subset S$. Applying $P$ and using
+$P(5/2)=3/4>121/168$ gives $[T,2]\subset S_1$.
+
+\subsection*{Excluding points on the left}
+We give the finite arithmetic details needed to rule out other representations.
+For a closed test interval $J$, start with the triple $(r,0,1)$ representing
+$S_r$. At each level expand every surviving triple $(v,o,s)$ representing
+$o+sS_v$ by the following rule:
+\[
+\begin{array}{ll}
+ v\le1:&(q_dv,o+s/d,s/q_d),\quad d=2,3,\\
+ v>1:&(v/q_d,o+sv/d,s),\quad d=2,3,4.
+\end{array}
+\]
+Keep $(w,b,c)$ exactly when $b+cC_w$ meets $J$, including endpoint
+contact. This preserves the union inside $J$ because each expansion uses
+an entire family. Put $\delta=10^{-6}$ and $G=[U-30\delta,U-29\delta]$.
+The counts after each level and the final surviving sets are as follows.
+\begin{center}
+\small
+\begin{tabular}{c c l c}
+\hline
+$r$&$J$&Counts&Final union before clipping\\ \hline
+$1$&$[T-10^{-3},T+10^{-3}]$&$1,1,1,1$&$P(S)$\\
+$3/2$&$[U-10^{-4},U+10^{-4}]$&$2,2,2,2,2,2,1$&$H(S)$\\
+$3/2$&$G$&$2,2,2,2,2,2,1,2,1,0$&$\varnothing$\\ \hline
+\end{tabular}
+\end{center}
+Thus $G$ misses $S$. Within the second window membership in $S$
+forces membership in $H(S)$. Since every $H^n(G)$ stays there,
+injectivity implies by induction that all these intervals miss $S$.
+Their images under $P$ stay in the first window, so they miss $S_1$.
+Explicitly, these excluded intervals are
+\[
+ \left[T-\frac{30\delta}{36\cdot432^n},
+       T-\frac{29\delta}{36\cdot432^n}\right],\qquad n\ge0.
+\]
+They approach $T$ from below, and $H^n(G)$ similarly approach $U$.
+This proves both component claims. \hfill$\square$
+
+\newpage
+\section{Unique representations at the two boundaries}
+For a word $w=d_1\cdots d_k$, write $f_w=f_{d_1}\circ\cdots\circ f_{d_k}$.
+The preceding argument gives more than the endpoints. Each of the following
+equations has exactly one solution $(x,y)\in A\times B$:
+\[
+\begin{array}{c|cc}
+  &x&y\\ \hline
+ x+\tfrac32y=U &302/431&164/431\\
+ x+y=T &176/431&3181/10344
+\end{array}
+\]
+Indeed, the second window has only one surviving word pair. Every
+representation of $U$ must start with $2333$ in the first coordinate and
+$343$ in the second. Removing these words leaves another representation
+of $U$, since $H^{-1}(U)=U$. The coordinate maps are
+\[
+ f_{2333}(x)=(302+x)/432,\qquad f_{343}(y)=(164+y)/432.
+\]
+Arbitrarily long repetitions force the two coordinates to be their
+respective fixed points. The first window similarly forces the prefixes
+$33$ and $42$ at $T$. The remaining coordinates represent $U$, giving
+the second row by applying $f_{33}$ and $f_{42}$ to the first row.
+
+\subsection*{A separate check using all word pairs}
+One can verify the isolation calculations without choosing which summand
+to expand next. For each pair $(u,v)$ of fixed lengths $m,n$, intersect
+the test window with
+\[
+ f_u([2/5,1])+r f_v([3/11,1]).
+\]
+The endpoints are computed by starting at $(a,b)=(0,1)$ and appending
+a digit $d$ by $(a,b)\mapsto(q_da+d-1,q_db)$, so that $f_w(x)=(a+x)/b$.
+The three windows in Section 3, in order, give the following counts.
+\begin{center}
+\begin{tabular}{c r c}
+\hline
+$(m,n)$ & Pairs tested & Surviving pairs\\ \hline
+$(2,2)$ & 36 & $(33,42)$\\
+$(4,3)$ & 432 & $(2333,343)$\\
+$(6,5)$ & 15552 & none\\ \hline
+\end{tabular}
+\end{center}
+These counts also suffice for the exclusions in Section 3.
+
+\newpage
+\section{Periodic decompositions of rational targets}
+The cover gives an arithmetic refinement of the interval statement.
+\begin{theorem}
+Let $r=1$ or $3/2$ and let $z$ be rational in the corresponding component
+of Theorem 1. There exist rational $x\in A$ and $y\in B$ with
+$z=x+ry$. Their eventually periodic digit strings can be constructed
+with $O(q)$ digit steps, where $q$ is the reduced denominator of $z$.
+In particular, every rational residue modulo one is a sum of two rational
+points from $A$ and $B$, respectively.
+\end{theorem}
+\begin{proof}
+For $r=1$ and $z\ge121/168$ start in row 11. For smaller $z$, remove
+the prefixes $33,42$ by replacing $z$ with $P^{-1}(z)=36z-49/2$ and
+$r$ with $3/2$. This places the target in $[U,5/2]$.
+For $r=3/2$, use the periodic solution of Section 4 at $U$.
+Otherwise, while $z<107/84$, remove the prefixes $2333,343$ via
+$z\gets432z-548$. This stays below $5/2$ by the overlap in Section 3,
+and multiplies the distance from $U$ by $432$. A nonzero initial
+distance is at least $1/(862q)$ by the denominator bound after the
+optional first replacement. Thus after $O(1+\log q)$ steps we reach row 17.
+
+In row $i$ with $z\in I_i$, choose the first covering image containing
+$z$. Move to its row $j$ and update the target as follows:
+\[
+ A_d(j):\quad z\gets q_dz-(d-1),\qquad
+ B_d(j):\quad z\gets z-r_i/d.
+\]
+Record $d$ in the corresponding coordinate. The new target lies in $I_j$.
+Every translation $r_i/d$ used by a $B$ entry has denominator dividing
+$24$, by the table. Thus all targets lie on the grid of mesh $1/M$ with
+$M=\operatorname{lcm}(24,q)$. The number of possible pairs $(i,z)$ is at most
+\[
+ \sum_{i=1}^{28}(1+M|I_i|)=28+\tfrac{148}{7}M.
+\]
+Consequently a state repeats. A cycle uses both coordinates, since
+the ratio strictly increases on $A$ steps and strictly decreases on $B$
+steps. On a cycle the two products of the $q_d$ therefore coincide at
+some integer $Q>1$. The two cycle words give affine maps of slope
+$1/Q$ with rational fixed points $x_*,y_*$. Their weighted sum and the
+repeated target are fixed by the same scalar affine map of slope $1/Q$,
+so they agree. Restoring the recorded prefixes proves the assertion.
+For a rational residue $t\in[0,1)$ take $z=1+t$.
+\end{proof}
+For example, with parentheses indicating a repeating word, the algorithm
+gives
+\[
+ \frac{17}{19}=\frac{91}{190}+\frac{79}{190},\qquad
+ x=[3(22322)],\qquad y=[3(32222)].
+\]
+The bound counts digit steps. At a target equal to the current maximum $1+r_i$, one may stop immediately and append constant tails of digit $2$.
+
+
+\newpage
+\section{How the denominator affects the construction}
+For a rational target $z$ in one of the two components, let $L_r(z)$
+be the minimum of the sum of the two prefix lengths and the two nonempty
+period lengths over all eventually periodic representations $z=x+ry$.
+Theorem 2 guarantees that this minimum exists. We count digits in the
+ordinary strings, without compressing repeated blocks.
+
+\begin{theorem}
+Write the reduced denominator as $q=2^a3^b m$, with $\gcd(m,6)=1$.
+For both weights the construction gives
+\[
+ L_r(z)=O\bigl(m+(1+b)\log(2q)\bigr).
+\]
+In particular, for reduced denominator $q=2^a$ with $a\ge1$,
+$L_r(z)=\Theta(\log q)$ uniformly in the numerator.
+\end{theorem}
+
+\begin{proof}
+Use the algorithm of Section 5. At a state with target $1+r_i$, finish
+with two constant tails of digit $2$. Let $e_p$ denote the exponent of
+$p$ in the current reduced denominator. The optional initial replacements
+leave the denominator dividing $\operatorname{lcm}(24,q)$.
+A $B$ step increases $e_2,e_3$ at most to $\max(e_2,3),\max(e_3,1)$,
+respectively, since the translations have denominators dividing $24$.
+Every $A$ step reduces positive $e_2$ by one, and $A_3$ also reduces
+positive $e_3$ by one. Other prime exponents cannot increase.
+
+First wait for $e_3\le1$, unless the procedure has already terminated.
+This requires at most $b$ occurrences of $A_3$. To bound the waiting
+time, observe that $v_3(r_i)$ increases by one at $A_3$, decreases by one
+at $B_3$ or $B_4$, and otherwise stays constant. Its range is bounded
+by the finite table. Consequently there are at most $b+O(1)$ steps
+of type $B_3$ or $B_4$ in this phase.
+
+Consider any run of $A_2,B_2$ steps. The deficit $\Delta=1+r_i-z$
+doubles at $A_2$ and stays unchanged at $B_2$. Before termination it
+lies between $1/(48q)$ and $7$, since every $r_i$ has denominator
+dividing $48$. Thus there are $O(\log(2q))$ steps of type $A_2$.
+The counts of the two types differ by a bounded amount because their
+effects on the ratio are multiplication and division by two.
+This bounds the first phase by $O((1+b)\log(2q))$ steps.
+
+Next wait for $e_2\le3$, requiring at most $a$ more $A$ steps.
+In any segment the number of $B$ steps is at most
+$(\log_2 6)$ times the number of $A$ steps plus a constant, by comparing
+the initial and final ratios. Now all future denominators divide $24m$.
+Applying the state count of Section 5 on this smaller grid costs $O(m)$
+further steps.
+
+Finally, the denominator of a purely periodic word divides $Q-1$,
+where $Q$ is the product of the $q_d$ in its period. This is odd.
+Each prefix digit supplies at most two factors of $2$, and $r$ contributes
+at most one more factor of $2$ in the denominator. Thus some prefix has
+length at least $(a-1)/2$. This proves the dyadic claim.
+\end{proof}
+
+\newpage
+\section{An obstruction to short periods}
+The logarithmic bound for dyadic targets does not hold uniformly over
+all denominators. For $d>1$ coprime to $6$ define
+\[
+ M(d)=\min\{\max(s,t):s,t\ge0\text{ integers},\
+ s+t>0,\quad 2^s6^t\equiv1\pmod d\}.
+\]
+The minimum exists by the finite order of $2$ modulo $d$.
+
+\begin{lemma}
+If a prime power $d=p^n$ with $p\ge5$ divides the reduced denominator
+of $z$, then every eventually periodic decomposition of $z$ for either
+weight has at least one period of length $\ge M(d)$.
+\end{lemma}
+\begin{proof}
+At least one of $x,y$ must have reduced denominator divisible by $d$,
+since $r$ is a $p$-adic unit. A prefix contributes only factors $2$ and
+$3$ to the denominator. Thus $d$ divides $Q-1$ for the corresponding
+period. Each digit contributes $2$, $6$, or $12=2\cdot6$ to $Q$,
+so $Q=2^s6^t$ with both exponents at most the period length.
+\end{proof}
+
+\begin{theorem}
+For infinitely many $n$, every target in either component of reduced
+denominator $q=5^n$ satisfies
+\[
+ L_r(z)\ \ge\ M(q)\ \ge\ \tfrac25\sqrt q .
+\]
+In particular this applies to $z=1+5^{-n}$ for $r=1$ along that subsequence.
+\end{theorem}
+\begin{proof}
+Choose a minimizing vector $v_n=(s_n,t_n)$ for each $M_n=M(5^n)$.
+These minima are nondecreasing. Eliminating the powers of $6$ from
+two consecutive congruences modulo $5^n$ gives
+$2^{\det(v_n,v_{n+1})}\equiv1\pmod{5^n}$, with negative exponents
+interpreted by inversion. The order of $2$ is $4\cdot5^{n-1}$.
+Indeed it is $4$ modulo $5$, and $v_5(2^4-1)=1$.
+For any $w>1$ congruent to $1$ modulo $5$, the binomial expansion gives
+$v_5(w^j-1)=v_5(w-1)+v_5(j)$ for $j\ge1$: raising to the fifth power
+adds one, and a power coprime to five preserves the valuation.
+
+If consecutive vectors are noncollinear infinitely often, then for
+each such pair nonnegativity gives
+\[
+ 4\cdot5^{n-1}\le|\det(v_n,v_{n+1})|
+ \le M_n M_{n+1}\le M_{n+1}^2.
+\]
+This gives the claimed constant at index $n+1$.
+Otherwise, eventually $v_n=j_n(s,t)$ for a fixed primitive nonnegative
+vector. Put $W=2^s6^t>1$. Since $W^{j_n}\equiv1\pmod{5^n}$,
+\[
+ n\le v_5(W^{4j_n}-1)=v_5(W^4-1)+v_5(j_n).
+\]
+Thus $M_n\ge j_n\ge5^{n-v_5(W^4-1)}$, which suffices as well.
+\end{proof}
+
+\newpage
+\section{Prime denominators and numerical checks}
+A different counting argument gives a lower bound for most prime
+denominators. It uses only the size of a product of integers.
+
+\begin{theorem}
+Fix $0<\alpha<1/3$. For all but $O(X^{3\alpha})$ primes
+$5\le p\le X$, every target of reduced denominator $p$ in either
+component satisfies $L_r(z)>p^\alpha$.
+\end{theorem}
+\begin{proof}
+Set $K=\lfloor X^\alpha\rfloor$. By the preceding lemma, every
+exceptional prime divides
+\[
+ \prod_{\substack{0\le s,t\le K\\s+t>0}}(2^s6^t-1).
+\]
+The base-two logarithm of this positive integer is at most
+$(K+1)^2K\log_2 12$, which also bounds the number of distinct
+prime factors.
+\end{proof}
+In particular, by the prime number theorem, the exceptional proportion
+tends to zero among primes. The prime-power assumption in the lemma is
+important. Distinct primes dividing a composite denominator could be
+supplied by different summands.
+
+\subsection*{Computing the obstruction}
+To test the square $\max(s,t)\le k$, store the residues of $2^i$ and
+$6^i$ modulo $d$ for $0\le i\le k$. At step $k\ge1$, look for
+$2^{-k}$ among the powers of $6$ or $6^{-k}$ among the powers of $2$.
+The first match yields $M(d)$, since it checks both new edges of the
+square. The following values are reproducible with \texttt{periods.py}.
+
+\begin{center}
+\begin{tabular}{r r r r r}
+\hline
+$n$ & $5^n$ & $M(5^n)$ & $s_n$ & $t_n$\\ \hline
+1 & 5 & 1 & 0 & 1\\
+2 & 25 & 4 & 4 & 2\\
+3 & 125 & 12 & 12 & 11\\
+4 & 625 & 23 & 16 & 23\\
+5 & 3125 & 37 & 4 & 37\\
+6 & 15625 & 37 & 4 & 37\\
+7 & 78125 & 37 & 4 & 37\\
+8 & 390625 & 185 & 20 & 185\\
+9 & 1953125 & 925 & 100 & 925\\
+10 & 9765625 & 1884 & 1884 & 1802\\ \hline
+\end{tabular}
+\end{center}
+
+These minima concern a necessary divisibility condition. They do not
+determine the optimal decomposition length. For example, for
+$z=1+1/3125$ the obstruction gives $37$, whereas the procedure in
+Section 5 outputs periods of lengths $524$ and $490$ before any
+period reduction. Determining the growth of the worst-case minimum
+between the square-root lower bound along a subsequence and the linear
+upper bound remains open in this analysis.
+
+
+\newpage
+\section*{Appendix. Integer formulation of the gap induction}
+Here we spell out the interface between Section 3 and the companion Lean
+proof. For integers $a,b,l,h$, interpret $E(a,b,l,h)$ as
+\[
+ \exists x\in A,\ y\in B,\qquad l\le ax+by\le h.
+\]
+The proof in \texttt{Gap.lean} works for every predicate with the following
+four properties. We justify them here for this interpretation.
+
+\begin{enumerate}
+\item If $a,b>0$, then $E(a,b,l,h)$ implies
+$22a+15b\le55h$ and $l\le a+b$, by the extrema in Section 1.
+\item If $E(a,b,l,h)$ holds, then for some $d\in\{2,3\}$ we have
+\[
+ E(a,q_db,q_dl-(d-1)a,q_dh-(d-1)a).
+\]
+Indeed, substitute $x=f_d(x')$ and multiply by $q_d$.
+\item Substituting $y=f_d(y')$ instead gives, for some $d\in\{2,3,4\}$,
+\[
+ E(q_da,b,q_dl-(d-1)b,q_dh-(d-1)b).
+\]
+\item For $m>0$, if $ml\le e$ and $f\le mh$, then
+$E(ma,mb,e,f)$ implies $E(a,b,l,h)$ by division by $m$.
+\end{enumerate}
+
+For $k=432^n$, $n\ge0$, define $D_U=862000000k$ and
+$D_T=15516000000k$. The theorem \texttt{allGaps} proves both exclusions
+\begin{align*}
+ &\neg E(D_U,3D_U/2,D_U U-25860,D_U U-24998),\\
+ &\neg E(D_T,D_T,D_T T-12930,D_T T-12499).
+\end{align*}
+The products $D_U U$ and $D_T T$ are integers. Dividing by the corresponding
+weight recovers exactly the excluded intervals in Section 3.
+The Lean proof expands the digit alternatives and eliminates branches by
+integer inequalities. This is a separate proof of propagation that does
+not require a real-number library. The interpretation of $E$ above and the
+interval inclusion argument in Sections 1--3 are mathematical steps outside
+the formal verification.
+
+
+\small
+\paragraph{Reproducibility and disclosure.}
+The companion files \texttt{verify.py} and \texttt{certificate.txt}
+check the finite calculations using rational arithmetic.
+The script \texttt{audit.py} enumerates the word pairs and checks the
+intervals directly from the \LaTeX{} table without using its proposed chains.
+The program \texttt{decompose.py} constructs the digit strings in Section 5.
+Lean checks the finite certificate and gap induction conditional on four
+geometric rules. The accompanying README specifies the scope.
+OpenAI Codex developed the argument, conducted the search and drafted this text.
+Independent human review is pending.
+\raggedright
+\begin{thebibliography}{9}
+\bibitem{GL} M. Gravgaard and Y. W. Lee, \emph{Decomposition of real numbers
+into sums of \Lu\ sets}, arXiv:2506.12513v2 (2026).
+\bibitem{D} C. Davis (maintainer), \emph{Gravgaard--Lee's mixed \Lu\ sumset
+conjecture}, Solved conjectures, accessed 16 December 2026.
+\url{https://itsdavis.com/solved-conjectures/results/gravgaard-lee-mixed-luroth/proof/}
+\end{thebibliography}
+\end{document}
